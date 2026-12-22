@@ -9,10 +9,11 @@ People who code with AI often pay for several plans at once: Claude, Codex, Open
 ## How it works
 
 1. You describe the work once, in plain language.
-2. A lead agent splits it, writes a brief for each piece and hands each one to a "mate".
-3. Each mate works in its own git worktree, on whichever account has the most room left.
-4. Read-only auditor mates check the work and scoped fixer mates repair it.
-5. You review each diff, and crew lands the merged result.
+2. You pick a squad in one tap, by coding tool or by model, or let Auto choose. Ask for four mates and four start.
+3. A lead agent splits the work and writes a brief for each "mate". Strong models take the crucial pieces, fast or free ones take bounded slices, and pieces that share a file run in separate waves.
+4. Each mate works in its own git worktree, on whichever account has the most room left.
+5. Read-only auditor mates check the work and scoped fixer mates repair it.
+6. You review each diff, and crew lands the merged result.
 
 ## Architecture
 
@@ -35,8 +36,9 @@ crew-shim (one per agent)     SQLite event journal (WAL)
 - **Output survives crashes.** Each agent's output is synced to disk before it's acknowledged, so a crash or power cut loses nothing the app already showed.
 - **Least privilege.** Every change needs a capability token scoped to a role, a run and a task. Auditors can only read.
 - **Isolation.** Each run gets its own sandboxed home and its own git worktree, so agents can't step on each other.
-- **Local only.** No telemetry and no crash uploader. The iPhone link is off by default and pairs with single-use device tokens.
-- **Honest numbers.** A route with no graded evidence shows "no data", never zero, and a model is only marked free when its price is checked.
+- **Local only.** No telemetry and no crash uploader. The iPhone link is off by default, stays on your local network and pairs with single-use device tokens. A paired phone can approve or deny a request.
+- **What you see is what runs.** The crew shown on screen is the crew that is sent.
+- **Honest numbers.** A local, append-only ledger scores each route on your own work. A route with no graded evidence shows "no data", never zero, and a model is only marked free when its price is checked.
 
 ## Scale
 
